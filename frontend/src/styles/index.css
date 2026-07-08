@@ -1,0 +1,1738 @@
+:root {
+  /* KooraKotta premium luxury palette: dark neon green + luxury gold over
+     deep charcoal/black surfaces, with pure white text — a five-star resort
+     look. "--navy" and "--leaf*" names are kept for backward compatibility
+     with every rule below that references them, but they now hold the dark
+     luxury tones instead of the old eco/sage theme — this lets the whole
+     site restyle from a handful of root variables without touching every
+     component. */
+  --leaf: #00C853;          /* primary neon green */
+  --leaf-light: #4DE08A;    /* lighter neon green tint */
+  --leaf-deep: #00A63E;     /* dark neon green */
+  --navy: #121212;          /* deep charcoal surface */
+  --navy-light: #181818;    /* card / secondary dark surface */
+  --charcoal: #181818;
+  --green-deep: #0A0A0A;    /* deepest black, gradient endpoints only */
+  --brand: #00C853;         /* primary brand color — buttons, icons, active states, accents */
+  --gold: #D4AF37;          /* luxury gold — accent text/icons */
+  --gold-light: #E8C766;    /* lighter gold tint — accent text/icons on dark surfaces */
+  --gold-deep: #C9A227;     /* rich gold shade — icon backgrounds & borders */
+  --neon: #00C853;          /* = brand — kept as a name for compatibility */
+  --neon-soft: rgba(0, 200, 83, 0.18);
+  --neon-glow: 0 10px 30px rgba(0, 200, 83, 0.35);
+  --bg: #0A0A0A;
+  --cream: #121212;
+  --white: #ffffff;
+  --text: #F5F5F5;
+  --muted: #B8BDB9;
+  --danger: #FF5A5A;
+  --success: #00C853;
+  --warning: #D4AF37;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+  --gradient-gold: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+  --gradient-green: linear-gradient(135deg, var(--navy-light), var(--navy) 55%, var(--green-deep));
+  --gradient-leaf: linear-gradient(135deg, var(--leaf-light), var(--leaf) 60%, var(--leaf-deep));
+  --font-heading: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  --navbar-bg: rgba(10, 10, 10, 0.82);
+  --navbar-bg-scrolled: rgba(10, 10, 10, 0.96);
+  --card-border: rgba(212, 175, 55, 0.18);
+  --input-border: rgba(212, 175, 55, 0.25);
+  --overlay-hairline: rgba(255, 255, 255, 0.08);
+  --bg-gradient-start: #141814;
+  --bg-gradient-end: #0A0A0A;
+  /* Dedicated input tokens — kept separate from --card-border/--navy-light
+     so form fields are always visibly distinct from the card they sit on,
+     in both themes (see the .form-group input rules further down). */
+  --input-bg: rgba(255, 255, 255, 0.03);
+  --input-border-visible: rgba(255, 255, 255, 0.22);
+  --input-border-hover: rgba(212, 175, 55, 0.55);
+  --input-focus-ring: rgba(0, 200, 83, 0.22);
+  /* Tells the browser to render native controls (dropdown lists, scrollbars,
+     date pickers, etc.) in a dark palette, so the popup list of a <select>
+     doesn't default to the OS's light-mode look (which caused white text on
+     a white background — the reported dark-mode dropdown bug). */
+  color-scheme: dark;
+}
+
+/* ============================================================
+   LIGHT THEME — flips the dark luxury palette to a bright,
+   airy resort look. Every surface/text/border token above is
+   redefined here so the whole site (cards, forms, buttons,
+   tables, modals, nav) repaints automatically. Neon-green and
+   gold accents are preserved as brand colors in both themes.
+   ============================================================ */
+[data-theme="light"] {
+  --navy: #FFFFFF;
+  --navy-light: #F6F7F5;
+  --charcoal: #EFF1EE;
+  --green-deep: #FFFFFF;
+  --bg: #FFFFFF;
+  --cream: #F6F7F5;
+  --white: #10140F;
+  --text: #171B16;
+  --muted: #5B6259;
+  --shadow: 0 8px 24px rgba(20, 30, 20, 0.12);
+  --shadow-lg: 0 24px 56px rgba(20, 30, 20, 0.16);
+  --navbar-bg: rgba(255, 255, 255, 0.88);
+  --navbar-bg-scrolled: rgba(255, 255, 255, 0.97);
+  --card-border: rgba(0, 100, 40, 0.14);
+  --input-border: rgba(0, 100, 40, 0.18);
+  --overlay-hairline: rgba(10, 10, 10, 0.08);
+  --bg-gradient-start: #F4F6F3;
+  --bg-gradient-end: #FFFFFF;
+  /* Light-mode input tokens: a solid white field (distinct from the
+     off-white --navy-light card background) with a clearly visible dark
+     green-tinted border — this is what fixes the "mobile number field is
+     invisible in Light Theme" issue (previously inputs reused the card's
+     own background + a white-tinted border, which vanished on white). */
+  --input-bg: #FFFFFF;
+  --input-border-visible: rgba(20, 40, 20, 0.35);
+  --input-border-hover: rgba(200, 153, 47, 0.65);
+  --input-focus-ring: rgba(0, 166, 62, 0.18);
+  color-scheme: light;
+}
+
+html, body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+.navbar, .card, .btn, input, textarea, select,
+.modal, .modal-content, table, th, td,
+.sidebar, .topbar, .mobile-drawer, .footer, footer,
+.filters, .filters select, .filters input {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+
+/* ============================================================
+   Dropdown / <select> contrast fix (dark + light themes)
+   ------------------------------------------------------------
+   Native <select> popup lists don't always inherit the page's CSS
+   background/color the way the closed control does — several browsers
+   render the open list with the OS's own light/dark styling regardless,
+   which was causing light text on a light popup (or vice-versa) and made
+   Room Type / booking filter dropdowns unreadable. Setting `color-scheme`
+   (above) plus explicit background/color on both the control and its
+   <option> elements makes every dropdown legible in both themes.
+   ============================================================ */
+select {
+  background-color: var(--navy);
+  color: var(--text);
+}
+select option {
+  background-color: var(--navy);
+  color: var(--text);
+}
+select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.15);
+}
+select:hover {
+  border-color: var(--gold);
+}
+[data-theme="light"] select,
+[data-theme="light"] select option {
+  background-color: #FFFFFF;
+  color: var(--text);
+}
+
+/* Scroll-reveal utility, used by the <Reveal> component across homepage sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.985);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Neon accent utilities */
+.neon-text {
+  color: var(--gold-deep);
+}
+.neon-border { border: 1px solid rgba(0, 200, 83, 0.4); }
+.neon-glow-hover { transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease; }
+.neon-glow-hover:hover { box-shadow: var(--neon-glow); }
+.glass-light {
+  background: rgba(18, 18, 18, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 200, 83, 0.22);
+}
+
+/* Premium reusable utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 200, 83, 0.22);
+}
+.gold-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 16px;
+}
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+.divider-ornament span {
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+.leaf-text { color: var(--leaf-deep); }
+/* Botanical leaf accents — tasteful, non-interactive silhouettes placed along
+   the left/right edges of key sections. Hidden on narrow screens to keep
+   mobile layouts clean and uncluttered. */
+.leaf-decor {
+  position: absolute;
+  top: 50%;
+  width: 90px;
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.leaf-decor.leaf-decor-flip { transform: translateY(-50%) scaleX(-1); }
+.leaf-decor-left { left: 0; }
+.leaf-decor-right { right: 0; }
+@media (max-width: 1100px) {
+  .leaf-decor { display: none; }
+}
+.eyebrow.leaf { color: var(--leaf-deep); }
+/* Subtle organic texture used behind dark wood surfaces (navbar, footer, CTA bands) */
+.organic-texture {
+  background-image: radial-gradient(circle at 15% 20%, rgba(0, 200, 83, 0.1), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(0, 200, 83, 0.09), transparent 45%);
+}
+
+* { box-sizing: border-box; }
+
+html, body { max-width: 100%; overflow-x: hidden; }
+
+img, svg, video { max-width: 100%; height: auto; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: radial-gradient(circle at 12% 0%, var(--bg-gradient-start) 0%, var(--bg) 38%, var(--bg-gradient-end) 100%);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; transition: all 0.2s ease; }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navbar — light glassmorphism, premium eco-resort first impression */
+.navbar {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.navbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+}
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.01em;
+  color: var(--white);
+}
+.navbar .brand img { height: 42px; width: 42px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0, 200, 83, 0.35)); }
+.navbar .brand .nest { color: var(--gold); }
+.navbar-desktop-nav { display: flex; align-items: center; gap: 26px; }
+.navbar-desktop-nav a, .navbar-desktop-nav button {
+  color: var(--text);
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  position: relative;
+}
+.navbar-desktop-nav a:hover, .navbar-desktop-nav button:hover { opacity: 1; color: var(--leaf); }
+.navbar-desktop-nav a.active { opacity: 1; color: var(--leaf); font-weight: 600; }
+.navbar-desktop-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: var(--gradient-leaf);
+  border-radius: 2px;
+}
+.navbar-desktop-nav .nav-cta {
+  padding: 10px 20px;
+  font-weight: 600;
+  opacity: 1;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 200, 83, 0.25);
+  transition: box-shadow 0.25s ease, transform 0.15s ease, background 0.2s ease;
+}
+.navbar-desktop-nav .nav-cta:hover { box-shadow: 0 10px 26px rgba(0, 200, 83, 0.4); transform: translateY(-1px); }
+.navbar.navbar-scrolled {
+  background: var(--navbar-bg-scrolled);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  border-bottom-color: rgba(212, 175, 55, 0.28);
+}
+
+/* Mobile navigation: compact hamburger toggle + collapsible drawer.
+   Hidden on tablet/desktop by default; enabled only inside the max-width: 900px
+   media query further down this file, so desktop layout is untouched. */
+.navbar-mobile-toggle {
+  display: none;
+}
+.navbar-mobile-controls {
+  display: none;
+}
+.mobile-drawer-backdrop {
+  display: none;
+}
+.mobile-drawer {
+  display: none;
+}
+
+/* ---------- Theme toggle (premium animated switch) ---------- */
+.theme-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--navy-light), var(--navy));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+.theme-toggle-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+.theme-toggle-icon-sun { margin-right: auto; color: var(--gold-light); }
+.theme-toggle-icon-moon { margin-left: auto; color: var(--leaf-light); }
+.theme-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gradient-gold);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease;
+}
+[data-theme="light"] .theme-toggle-knob {
+  background: var(--gradient-leaf);
+  transform: translateX(24px);
+}
+.theme-toggle:hover .theme-toggle-track { border-color: var(--gold); }
+.theme-toggle-desktop { margin-left: 4px; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--leaf), var(--leaf-deep));
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(0, 200, 83, 0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #1a1400;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45);
+}
+.btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #1a1400; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5); }
+.btn-outline { background: transparent; border: 1px solid var(--leaf); color: var(--leaf); }
+.btn-outline:hover { background: var(--leaf); color: var(--white); box-shadow: var(--neon-glow); }
+.btn-danger { background: var(--danger); color: white; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Cards / layout */
+.card {
+  background: var(--navy-light);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  color: var(--text);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 200, 83, 0.08);
+}
+.grid { display: grid; gap: 22px; }
+.grid-rooms { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+
+/* Premium hero */
+.premium-hero {
+  position: relative;
+  background: radial-gradient(circle at 20% 20%, var(--navy-light), var(--navy) 60%);
+  color: white;
+  padding: 100px 0 90px;
+  text-align: center;
+  overflow: hidden;
+}
+.premium-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="50" cy="50" r="1" fill="white" opacity="0.15"/></svg>');
+  opacity: 0.4;
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+
+.home-hero {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.home-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0,0.42) 0%, rgba(6, 12, 8,0.55) 55%, rgba(0, 0, 0,0.82) 100%);
+}
+.hero-title-solo { margin: 0; }
+
+/* Premium animated scroll indicator — a softly pulsing leaf orb that glides
+   down a slim vertical track, inviting guests to keep exploring instead of
+   relying on plain "Scroll to Discover" text. */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+}
+.hero-scroll-cue-track {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.9), rgba(212, 175, 55, 0));
+}
+.hero-scroll-cue-orb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(0, 200, 83, 0.14);
+  backdrop-filter: blur(4px);
+  color: var(--gold-light);
+  animation: scrollOrbFloat 2.4s ease-in-out infinite, scrollOrbPulse 2.4s ease-in-out infinite;
+}
+.hero-scroll-cue-leaf { animation: scrollLeafSway 2.4s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes scrollOrbFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+@keyframes scrollOrbPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 200, 83, 0); }
+}
+@keyframes scrollLeafSway {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue-orb, .hero-scroll-cue-leaf { animation: none; }
+}
+
+.hero-title-main {
+  font-size: 3.8rem;
+  line-height: 1.12;
+  margin: 0 0 20px;
+  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Page banner (inner pages) */
+.page-banner {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--navy);
+  padding: 130px 0 60px;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+.page-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0,0.7) 0%, rgba(0, 0, 0,0.9) 100%);
+}
+.page-banner-content { position: relative; z-index: 1; }
+.page-banner-content h1 { font-size: 2.4rem; margin: 12px 0 10px; }
+.page-banner-content p { opacity: 0.85; max-width: 560px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-block;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.hero .gold { color: var(--gold); }
+.hero-cta { font-size: 1rem; padding: 14px 32px; animation: fadeInUp 0.7s ease 0.2s both; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Features strip */
+.features-strip { background: var(--navy); padding: 50px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.14); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center; }
+.feature { padding: 10px; }
+.feature-icon {
+  font-size: 1.6rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: radial-gradient(circle, rgba(0, 200, 83, 0.16), rgba(0, 200, 83, 0.02));
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.feature:hover .feature-icon { box-shadow: var(--neon-glow); transform: translateY(-3px); }
+.feature h4 { margin: 6px 0; font-size: 1.1rem; }
+.feature p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+.section-heading { text-align: center; margin: 40px 0 24px; }
+.section-heading h2 { margin: 0 0 6px; font-size: 2rem; }
+.section-heading p { color: var(--muted); margin: 0; }
+.section-heading.light h2, .section-heading.light .eyebrow { color: var(--white); }
+.section-heading.light p { color: var(--muted); }
+
+.eyebrow {
+  display: inline-block;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.link-arrow {
+  color: var(--leaf);
+  font-weight: 700;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+.link-arrow:hover { border-color: var(--gold); color: var(--gold); }
+.link-arrow.light { color: var(--white); }
+
+.features-grid.four-up { grid-template-columns: repeat(4, 1fr); }
+
+/* Stats band */
+.stats-band {
+  background: var(--gradient-green);
+  position: relative;
+  overflow: hidden;
+}
+.stats-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(0, 200, 83,0.16), transparent 45%);
+  pointer-events: none;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 56px 20px;
+  position: relative;
+  z-index: 1;
+}
+.stat-item {
+  text-align: center;
+  padding: 18px 10px;
+  border-right: 1px solid var(--overlay-hairline);
+}
+.stat-item:last-child { border-right: none; }
+.stat-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 6px;
+}
+.stat-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Intro / brand section */
+.intro-section { padding: 80px 0; background: var(--navy-light); position: relative; overflow: hidden; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.intro-grid.reverse { grid-template-columns: 1.1fr 1fr; }
+.intro-grid.reverse .intro-image { order: 2; }
+.intro-image img { width: 100%; height: 420px; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-lg); }
+.intro-copy h2 { font-size: 2rem; margin: 0 0 16px; }
+.intro-copy p { color: var(--muted); line-height: 1.7; margin: 0 0 14px; }
+
+/* Story page sections */
+.story-section { padding: 70px 0; background: var(--navy-light); }
+.story-section.alt-bg { background: var(--bg); }
+.mission-section { padding: 70px 0; background: var(--navy); color: var(--white); }
+.mission-section .eyebrow { color: var(--gold-light); }
+.mission-section h2 { margin: 8px 0 16px; }
+.mission-section p { color: var(--muted) !important; }
+
+.values-section { padding: 70px 0 90px; background: var(--bg); }
+.values-grid { grid-template-columns: repeat(4, 1fr); }
+.value-card { text-align: center; }
+.value-card h4 { margin: 0 0 8px; color: var(--white); }
+.value-card p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+/* Facilities preview (home) — soft white/sage panel, not a solid dark block,
+   so the page keeps a white-dominant, airy feel between darker accent bands */
+.facility-preview-section {
+  background: linear-gradient(180deg, var(--navy-light) 0%, var(--bg) 100%);
+  padding: 76px 0;
+}
+.facility-preview-section .section-heading.light h2,
+.facility-preview-section .section-heading.light .eyebrow { color: var(--white); }
+.facility-preview-section .section-heading.light p { color: var(--muted); }
+.facility-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.facility-chip {
+  background: var(--navy-light);
+  border: 1px solid rgba(0, 200, 83, 0.14);
+  border-radius: 16px;
+  padding: 26px 14px;
+  text-align: center;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.facility-chip:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: var(--shadow-lg); }
+.facility-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(212, 175, 55,0.35), rgba(79,135,96,0.18));
+  color: var(--gold-deep);
+}
+
+/* Facilities page grid */
+.facilities-grid { grid-template-columns: repeat(3, 1fr); }
+.facility-card {
+  text-align: center;
+  padding: 0 0 26px;
+  background: var(--navy-light);
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.facility-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 200, 83, 0.35);
+}
+.facility-card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+}
+.facility-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.facility-card:hover .facility-card-image { transform: scale(1.06); }
+.facility-card-icon-chip {
+  position: absolute;
+  left: 16px;
+  bottom: -22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  border: 3px solid var(--navy-light);
+}
+.facility-card-body { padding: 34px 24px 0; }
+.facility-card h4 { margin: 0 0 10px; font-size: 1.1rem; }
+.facility-card p { color: var(--muted); font-size: 0.92rem; margin: 0; line-height: 1.55; }
+
+/* Testimonials */
+.testimonial-section { padding: 80px 0; background: var(--navy-light); }
+.testimonial-grid { grid-template-columns: repeat(3, 1fr); }
+.testimonial-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  position: relative;
+}
+.quote-mark { font-family: var(--font-heading); font-size: 3rem; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+.testimonial-quote { color: var(--text); font-style: italic; line-height: 1.6; margin: 0 0 18px; }
+.testimonial-author { display: flex; flex-direction: column; }
+.testimonial-author strong { color: var(--white); }
+.testimonial-author span { color: var(--muted); font-size: 0.85rem; }
+
+/* CTA band */
+.cta-band {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  padding: 70px 0;
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.cta-band-inner h2 { margin: 0 0 10px; font-size: 2rem; }
+.cta-band-inner p { color: var(--muted); margin: 0 0 26px; }
+
+/* Gallery */
+.gallery-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
+.gallery-tabs button {
+  background: var(--navy-light);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.gallery-tabs button.active { background: var(--leaf); color: var(--navy); border-color: var(--leaf); box-shadow: var(--neon-glow); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  height: 260px;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 10px 14px;
+  background: linear-gradient(0deg, rgba(0, 0, 0,0.85), transparent);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 30px;
+  cursor: zoom-out;
+}
+.lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 10px; box-shadow: var(--shadow-lg); }
+.lightbox-close {
+  position: absolute;
+  top: 24px; right: 28px;
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: white;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+/* Contact page */
+.contact-grid { align-items: stretch; }
+.contact-info-card h3 { margin: 0 0 20px; }
+.contact-row { display: flex; gap: 14px; margin-bottom: 20px; }
+.contact-icon { font-size: 1.3rem; }
+.contact-row strong { display: block; color: var(--white); margin-bottom: 3px; }
+.contact-row p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.contact-map-card { padding: 10px; display: flex; }
+.contact-map-card iframe { flex: 1; }
+
+/* Footer */
+.footer-brand { font-family: var(--font-heading); font-weight: 700; color: var(--white); font-size: 1.15rem; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.footer-links a { font-size: 0.85rem; color: var(--muted); }
+.footer-links a:hover { color: var(--gold-light); }
+
+/* Premium room cards */
+.premium-room-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.premium-room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+  border-color: rgba(0, 200, 83, 0.35);
+}
+.room-card-image { position: relative; cursor: pointer; height: 200px; overflow: hidden; }
+.room-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.premium-room-card:hover .room-card-image img { transform: scale(1.08); }
+.room-card-status { position: absolute; top: 12px; right: 12px; }
+.room-card-body { padding: 20px 22px 24px; }
+.room-card-title {
+  margin: 0 0 6px;
+  cursor: pointer;
+  font-size: 1.22rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.room-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--white);
+  box-shadow: 0 3px 8px rgba(0, 200, 83, 0.35);
+}
+.room-card-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 14px; }
+.room-card-amenities { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.amenity-pill {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.premium-room-card:hover .amenity-pill { background: rgba(212, 175, 55, 0.18); }
+[data-theme="light"] .amenity-pill { background: rgba(0, 100, 40, 0.08); color: var(--text); }
+[data-theme="light"] .premium-room-card:hover .amenity-pill { background: rgba(200, 153, 47, 0.22); }
+.amenity-pill-with-image { display: inline-flex; align-items: center; gap: 6px; padding-left: 4px; }
+.amenity-pill-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+.amenity-pill-icon-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--navy-light), var(--charcoal));
+  color: var(--gold);
+}
+.room-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.price { color: var(--gold); font-weight: 700; font-size: 1.15rem; font-family: var(--font-heading); }
+.price-unit { color: var(--muted); font-size: 0.8rem; font-family: var(--font-body); font-weight: 400; }
+.btn-book-now { white-space: nowrap; padding: 10px 18px; }
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.badge-AVAILABLE { background: rgba(0, 200, 83, 0.16); color: var(--success); }
+.badge-UNAVAILABLE { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+/* Booking lifecycle statuses (unrelated to room status) shown in the admin bookings table */
+.badge-LOCKED { background: rgba(212, 175, 55, 0.2); color: var(--warning); }
+.badge-CONFIRMED { background: rgba(0, 200, 83, 0.16); color: var(--success); }
+.badge-CHECKED_IN { background: rgba(0, 200, 83, 0.18); color: var(--success); }
+.badge-CHECKED_OUT { background: rgba(255, 90, 90, 0.16); color: var(--danger); }
+.badge-CANCELLED { background: rgba(255, 90, 90, 0.16); color: var(--danger); }
+.badge-EXPIRED { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+
+/* Forms */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 11px 13px;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1.5px solid var(--input-border-visible);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+.form-group input:hover:not(:disabled), .form-group select:hover, .form-group textarea:hover {
+  border-color: var(--input-border-hover);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+.form-group input:disabled { background: rgba(128, 128, 128, 0.08); color: var(--muted); border-color: var(--input-border-visible); }
+.error-text { color: var(--danger); font-size: 0.85rem; margin-top: 4px; }
+.auth-box { max-width: 420px; margin: 60px auto; }
+
+/* ============================================================
+   Amenities — selectable cards used on the Booking page, and the
+   informational preview grid on the Room Detail page.
+   ============================================================ */
+.amenities-selector { margin: 4px 0 6px; }
+.amenities-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.amenity-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--navy-light);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.amenity-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.amenity-card.is-selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3); }
+.amenity-card-image-wrap { position: relative; width: 100%; height: 84px; }
+.amenity-card-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.amenity-card-image-fallback {
+  background: linear-gradient(135deg, var(--navy-light), var(--charcoal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  opacity: 0.6;
+}
+.amenity-card-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.55);
+  color: rgba(255, 255, 255, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.amenity-card-check.is-on {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+.amenity-card-body { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.amenity-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.amenity-card-name { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
+.amenity-card-price { font-size: 0.76rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.amenity-card-desc { margin: 0; font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
+
+/* Read-only preview variant on the Room Detail page (not clickable) */
+.amenities-preview-grid { margin-top: 18px; }
+.amenity-card-preview { cursor: default; }
+.amenity-card-preview:hover { transform: none; border-color: var(--card-border); }
+
+/* Live booking-total breakdown shown in the booking summary card */
+.booking-summary-breakdown { margin: 14px 0 4px; border-top: 1px solid var(--overlay-hairline); padding-top: 14px; }
+.booking-summary-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.88rem; padding: 4px 0; color: var(--text); }
+.booking-summary-row-amenity { color: var(--muted); font-size: 0.82rem; }
+.booking-summary-total {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--overlay-hairline);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.booking-summary-total strong { color: var(--gold); font-family: var(--font-heading); }
+
+
+/* Booking page */
+.booking-grid { align-items: start; }
+.booking-summary img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; }
+.booking-summary h3 { margin: 0 0 4px; }
+.confirmation-card { text-align: center; padding: 40px 30px; }
+.track-results-count { margin: 28px 0 0; font-weight: 600; color: var(--leaf); text-align: center; }
+.confirmation-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--white);
+  font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+.confirmation-details { text-align: left; margin: 22px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
+.confirmation-details div { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.92rem; }
+.confirmation-details span { color: var(--muted); }
+.booking-id-pill {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold, #D4AF37);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* Date range picker (calendar) */
+.date-range-picker {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  background: var(--navy-light);
+  user-select: none;
+}
+.drp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.drp-month-label { font-weight: 700; font-size: 0.98rem; color: var(--text); }
+.drp-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: var(--navy-light);
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.drp-nav-btn:hover:not(:disabled) { background: var(--cream); }
+.drp-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.drp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.drp-grid { display: flex; flex-direction: column; gap: 4px; }
+.drp-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.drp-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+}
+.drp-cell-empty { background: transparent; }
+.drp-cell.is-selectable {
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.drp-cell.is-selectable:hover { background: var(--cream); }
+.drp-cell.is-disabled {
+  text-decoration: line-through;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+/* Past (non-bookable) dates: subtle, theme-aware muting — no longer a
+   hardcoded white tint that disappeared on a white Light Mode background. */
+.drp-cell.is-past {
+  color: var(--muted);
+  background: var(--overlay-hairline);
+  opacity: 0.6;
+}
+/* Already-booked dates: a clearly noticeable red-tinted "reserved" cell,
+   with a solid border and badge-like weight, distinct from a plain past
+   date — this is what makes booked rooms/dates visible at a glance in
+   both Light and Dark Mode (rgba(255,90,90,...) reads consistently on any
+   background since it isn't derived from the theme's own bg/text tokens). */
+.drp-cell.is-booked {
+  color: var(--danger);
+  background: rgba(255, 90, 90, 0.14);
+  border: 1.5px solid rgba(255, 90, 90, 0.4);
+  font-weight: 700;
+}
+.drp-cell.is-in-range { background: rgba(0, 200, 83, 0.14); border-radius: 0; }
+.drp-cell.is-selected {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--white);
+  font-weight: 700;
+}
+.drp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.drp-legend { display: flex; gap: 14px; flex-wrap: wrap; }
+.drp-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.drp-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.drp-dot-available { background: var(--cream); border: 1px solid var(--input-border-visible); }
+.drp-dot-unavailable { background: rgba(255, 90, 90, 0.35); border: 1px solid var(--danger); }
+.drp-dot-selected { background: var(--gold); }
+.drp-status { font-size: 0.8rem; color: var(--text); font-weight: 600; }
+
+/* ============================================================
+   Room status pill — a compact, high-contrast badge that wraps a room
+   number wherever an admin can Check In / Check Out a booking. Colors
+   update instantly based on the booking's live status: green while the
+   guest is checked in (room occupied), red once checked out (room ready
+   for cleaning/next booking), neutral otherwise. Used consistently across
+   both the in-app Admin Dashboard and the standalone Admin Panel.
+   ============================================================ */
+.room-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  background: var(--overlay-hairline);
+  color: var(--text);
+  border: 1.5px solid var(--card-border);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.room-pill-checked-in {
+  background: rgba(0, 200, 83, 0.18);
+  color: var(--success);
+  border-color: rgba(0, 200, 83, 0.45);
+}
+.room-pill-checked-out {
+  background: rgba(255, 90, 90, 0.18);
+  color: var(--danger);
+  border-color: rgba(255, 90, 90, 0.45);
+}
+.selected-dates-summary {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--cream);
+  font-size: 0.85rem;
+}
+.selected-dates-summary strong { color: var(--white); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--overlay-hairline); font-size: 0.9rem; }
+/* Lets any data table scroll horizontally on narrow (mobile/tablet)
+   viewports instead of squeezing columns or breaking the page layout. */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--overlay-hairline); flex-wrap: wrap; }
+.tabs button { padding: 10px 16px; background: none; border: none; border-bottom: 3px solid transparent; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tabs button.active { color: var(--text); border-bottom-color: var(--gold); }
+
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: var(--navy-light); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.stat-card .label { color: var(--muted); font-size: 0.85rem; }
+.stat-card .value { font-size: 1.8rem; font-weight: 700; color: var(--white); font-family: var(--font-heading); }
+
+.loader { text-align: center; padding: 40px; color: var(--muted); }
+
+.filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; align-items: center; }
+.filters select, .filters input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--overlay-hairline); font-family: var(--font-body); background: var(--navy); color: var(--text); }
+.premium-filters { background: var(--navy-light); padding: 16px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.premium-filters select, .premium-filters input { border: 1px solid var(--overlay-hairline); }
+
+/* Guest capacity filter — pill buttons for 1-4 guests, with a "More"
+   pop-in for exact larger capacities. Reuses the site's gold/leaf accents. */
+.capacity-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.capacity-pill {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--overlay-hairline);
+  background: var(--navy);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.capacity-pill:hover { border-color: var(--leaf); color: var(--leaf); }
+.capacity-pill.active {
+  background: var(--gradient-leaf);
+  border-color: transparent;
+  color: #08130A;
+  box-shadow: var(--neon-glow);
+}
+.capacity-more { position: relative; }
+.capacity-more-chevron { transition: transform 0.2s ease; }
+.capacity-more-chevron.open { transform: rotate(180deg); }
+.capacity-more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  min-width: 160px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--navy-light);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.capacity-more-option {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.capacity-more-option:hover { background: rgba(0, 200, 83, 0.14); color: var(--leaf); }
+.capacity-more-option.active { background: var(--gradient-leaf); color: #08130A; font-weight: 700; }
+.capacity-more-empty { margin: 0; padding: 8px 10px; font-size: 0.82rem; color: var(--muted); }
+
+/* Availability tabs (Rooms & Booking) */
+.availability-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.availability-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+}
+.availability-tab:hover { transform: translateY(-1px); border-color: var(--gold); }
+.availability-tab.active {
+  background: linear-gradient(135deg, var(--leaf), var(--leaf-deep));
+  color: var(--navy);
+  border-color: var(--leaf);
+  box-shadow: var(--neon-glow);
+}
+.availability-tab-count {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  min-width: 22px;
+  text-align: center;
+}
+.availability-tab.active .availability-tab-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+.room-grid-fade { animation: roomGridFade 0.4s ease both; }
+@keyframes roomGridFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Natural Surroundings section */
+.surroundings-section {
+  background: var(--navy-light);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.surroundings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 34px;
+}
+.surroundings-grid .surround-item:first-child { grid-column: span 2; grid-row: span 2; }
+.surround-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 160px;
+  box-shadow: var(--shadow);
+}
+.surround-item img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform 0.6s ease; }
+.surround-item:hover img { transform: scale(1.08); }
+.surround-item-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 14px 16px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.88), transparent);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.95rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.surround-item-label svg { color: var(--neon); filter: drop-shadow(0 0 5px rgba(0, 200, 83, 0.7)); }
+
+/* Adventure Experiences section */
+.adventure-section {
+  position: relative;
+  background: linear-gradient(160deg, var(--green-deep), var(--navy) 60%, var(--navy-light));
+  padding: 84px 0;
+  overflow: hidden;
+}
+.adventure-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 10% 10%, rgba(0, 200, 83, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(0, 200, 83, 0.1), transparent 45%);
+  pointer-events: none;
+}
+.adventure-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+.adventure-card {
+  border-radius: 18px;
+  padding: 30px 24px;
+  text-align: center;
+  color: var(--white);
+}
+.adventure-card-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  background: linear-gradient(135deg, rgba(0, 200, 83, 0.22), rgba(0, 200, 83, 0.08));
+  color: var(--gold-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.adventure-card:hover .adventure-card-icon { transform: scale(1.1) rotate(-4deg); box-shadow: var(--neon-glow); }
+.adventure-card h4 { margin: 0 0 8px; font-size: 1.12rem; }
+.adventure-card p { color: var(--muted); font-size: 0.9rem; margin: 0; line-height: 1.55; }
+
+/* Contact preview band */
+.contact-preview-section { background: var(--bg); padding: 80px 0; }
+.contact-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+.contact-preview-card {
+  border-radius: 18px;
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.contact-preview-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 200, 83, 0.16), rgba(21, 122, 61, 0.12));
+  color: var(--gold-deep);
+}
+.contact-preview-card h4 { margin: 4px 0 0; font-size: 1.02rem; color: var(--white); }
+.contact-preview-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+footer {
+  background: var(--gradient-green);
+  color: var(--text);
+  text-align: center;
+  padding: 56px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+}
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+}
+.footer-logo { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25)); }
+.footer-tagline { font-size: 0.82rem; letter-spacing: 0.04em; color: var(--muted); margin-top: -10px; }
+.admin-footer-link { opacity: 0.55; font-size: 0.78rem; transition: opacity 0.2s ease; color: var(--muted); }
+.admin-footer-link:hover { opacity: 1; color: var(--gold-light); }
+
+@media (hover: none), (pointer: coarse) {
+  .home-hero { background-attachment: scroll; }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .features-grid.four-up { grid-template-columns: repeat(2, 1fr); }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .facility-preview-grid { grid-template-columns: repeat(3, 1fr); }
+  .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .surroundings-grid { grid-template-columns: repeat(3, 1fr); }
+  .adventure-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-preview-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  /* Mobile: show the price/booking summary first so guests can review costs
+     before filling the form, with the Confirm Booking button naturally
+     landing below all booking details at the end of the form card. */
+  .booking-grid { display: flex; flex-direction: column; }
+  .booking-grid .booking-summary { order: -1; margin-bottom: 4px; }
+  .features-grid { grid-template-columns: 1fr; gap: 24px; }
+  .intro-grid, .intro-grid.reverse { grid-template-columns: 1fr; }
+  .intro-grid.reverse .intro-image { order: 0; }
+  .intro-image img { height: 300px; }
+
+  .navbar-desktop-nav { display: none; }
+
+  /* Compact single-row mobile header: brand on the left, hamburger on the right.
+     The navbar itself no longer grows in height on mobile, so it can never
+     cover page content — only the drawer below opens on demand. */
+  .navbar-top { padding: 12px 16px; }
+  .navbar .brand { font-size: 1.2rem; }
+  .navbar .brand img { height: 32px; width: 32px; }
+
+  .navbar-mobile-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .navbar-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    background: rgba(0, 200, 83, 0.08);
+    color: var(--white);
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .navbar-mobile-toggle:active { background: rgba(0, 200, 83, 0.16); }
+
+  /* Backdrop dims the page while the drawer is open and closes it on tap. */
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 55;
+  }
+  .mobile-drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Drawer: a collapsible vertical panel triggered only by the hamburger icon.
+     Anchored under the compact header so it never overlaps or hides content
+     when closed, and scrolls internally if it's taller than the viewport. */
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(78vw, 320px);
+    background: var(--navy);
+    padding: 84px 16px 24px;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.35);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 60;
+    overflow-y: auto;
+  }
+  .mobile-drawer.open {
+    transform: translateX(0);
+  }
+  .mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    min-height: 48px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  }
+  .mobile-drawer-link:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.14); }
+  .mobile-drawer-link.active {
+    background: rgba(0, 200, 83, 0.16);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+  .mobile-drawer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--gold-light);
+  }
+  .mobile-drawer-link.active .mobile-drawer-icon {
+    background: rgba(0, 200, 83, 0.25);
+    color: var(--gold-light);
+  }
+  .mobile-drawer-label { line-height: 1.2; overflow-wrap: anywhere; }
+  .mobile-drawer-link-btn { cursor: pointer; }
+  .mobile-drawer-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #1a1400;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+  }
+  .mobile-drawer-cta:active { transform: scale(0.97); }
+}
+@media (max-width: 640px) {
+  .premium-hero { padding: 48px 0 56px; }
+  /* Mobile hero: the background stays true full-viewport "cover" (never
+     "contain") so the image always fills the screen edge-to-edge on every
+     device, exactly like desktop — just with a deeper gradient so the
+     centered heading stays readable against busier parts of the photo. */
+  .home-hero {
+    height: 100svh;
+    min-height: 100svh;
+    background-attachment: scroll;
+  }
+  .home-hero .hero-overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0,0.5) 0%, rgba(6, 12, 8,0.6) 55%, rgba(0, 0, 0,0.88) 100%);
+  }
+  .hero-title-main { font-size: 2.3rem; }
+  .room-card-footer { flex-direction: column; align-items: stretch; gap: 10px; }
+  .btn-book-now { width: 100%; }
+  .facility-preview-grid { grid-template-columns: repeat(2, 1fr); }
+  .facilities-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .page-banner { padding: 44px 0 40px; }
+  .page-banner-content h1 { font-size: 1.8rem; }
+  .surroundings-grid { grid-template-columns: repeat(2, 1fr); }
+  .surroundings-grid .surround-item:first-child { grid-column: span 2; grid-row: span 1; min-height: 220px; }
+  .adventure-grid { grid-template-columns: 1fr; }
+  .booking-grid { gap: 18px; }
+  .booking-summary img { height: 160px; }
+  .booking-grid .card { padding: 18px; }
+}
+@media (max-width: 380px) {
+  .mobile-drawer { width: 84vw; padding-top: 76px; }
+}
+
+/* Minimal fallback shown for the instant it takes to fetch the lazily
+   loaded Admin Portal chunk (see App.jsx). Intentionally lives in this
+   global stylesheet, not admin.css, since it must be available before that
+   chunk has even started downloading. */
+.admin-portal-loading {
+  min-height: 100vh;
+  width: 100%;
+  background: #0f1115;
+}

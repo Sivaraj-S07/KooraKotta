@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CUSTOMER
+}
+
+enum RoomStatus {
+  AVAILABLE
+  UNAVAILABLE
+}
+
+enum BookingStatus {
+  LOCKED
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+  EXPIRED
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CUSTOMER)
+  phone        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  bookings     Booking[]
+}
+
+model RoomType {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  rooms       Room[]
+
+  @@index([isActive])
+}
+
+// Hotel amenities/add-ons (Airport Pickup, Breakfast, Spa, etc.) managed from
+// the Admin Panel's Amenities module. Every amenity applies to every room
+// (a resort-wide add-on catalogue rather than per-room), and guests opt into
+// any of them on the Booking page; their cost is added to the booking total.
+model Amenity {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  imageUrl    String?
+  price       Decimal  @db.Decimal(10, 2) @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model Room {
+  id          String     @id @default(uuid())
+  roomNumber  String     @unique
+  // Denormalized display label, kept in sync with roomTypeRef.name whenever a
+  // roomTypeRef is set. Preserved as a plain string (rather than removed) so
+  // every existing query/UI that reads room.roomType keeps working unchanged.
+  roomType    String
+  // Proper relation to RoomType, added for the Room Types management module.
+  // Optional so legacy rooms created before this relation existed still load.
+  roomTypeId  String?
+  roomTypeRef RoomType?  @relation(fields: [roomTypeId], references: [id])
+  floor       Int
+  capacity    Int
+  price       Decimal    @db.Decimal(10, 2) // per-day rate (INR), charged for each night of stay based on check-in/check-out dates
+  description String
+  images      String[]   @default([])
+  amenities   String[]   @default([])
+  status      RoomStatus @default(AVAILABLE)
+  // Optimistic concurrency: incremented on every status/booking mutation
+  version     Int        @default(0)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  bookings    Booking[]
+
+  @@index([status])
+  @@index([roomType])
+  @@index([roomTypeId])
+}
+
+model Booking {
+  id             String        @id @default(uuid())
+  // Short, human-friendly, guaranteed-unique booking reference shown to
+  // guests and admins everywhere (confirmation page, invoice, dashboards).
+  bookingCode    String        @unique
+  room           Room          @relation(fields: [roomId], references: [id])
+  roomId         String
+  // Optional now: bookings are made as a guest (no account/login required).
+  // Kept for admin-created/legacy bookings that are tied to a User.
+  user           User?         @relation(fields: [userId], references: [id])
+  userId         String?
+  // Guest details collected directly on the booking form (no account needed)
+  guestName      String?
+  guestMobile    String?
+  guestCount     Int?
+  specialRequests String?
+  checkIn        DateTime
+  checkOut       DateTime
+  status         BookingStatus @default(LOCKED)
+  // Snapshot of guest-selected amenities/add-ons (name/price at booking
+  // time), stored as JSON rather than a relation so invoices and history
+  // stay accurate even if an Amenity is later edited or removed.
+  selectedAmenities Json?       @default("[]")
+  amenitiesTotal    Decimal     @db.Decimal(10, 2) @default(0)
+  totalPrice     Decimal       @db.Decimal(10, 2)
+  // Lock expires this many minutes after creation if not confirmed
+  lockExpiresAt  DateTime?
+  confirmedAt    DateTime?
+  cancelledAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([roomId, checkIn, checkOut])
+  @@index([status])
+  @@index([userId])
+}
